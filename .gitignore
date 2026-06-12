@@ -1,0 +1,35 @@
+# Build output
+build/
+build-local/
+debug/
+
+# IDE / Editor
+.claude/
+*.code-workspace
+
+# Backup / original material zips (large, assets already extracted)
+*.zip
+*.rar
+*.7z
+
+# System files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Compiled binaries
+*.exe
+*.o
+*.obj
+*.a
+*.lib
+*.dll
+*.so
+*.dylib
+
+# CMake generated
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+*.cmake
+!CMakeLists.txt

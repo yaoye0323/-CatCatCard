@@ -1,0 +1,64 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "CMake: Configure (Debug)",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "-S", "${workspaceFolder}",
+                "-B", "${workspaceFolder}/build",
+                "-G", "Ninja",
+                "-DCMAKE_BUILD_TYPE=Debug",
+                "-DCMAKE_CXX_COMPILER=D:/mingw64/bin/g++.exe"
+            ],
+            "group": "build",
+            "problemMatcher": [],
+            "detail": "Configure CMake (Debug)"
+        },
+        {
+            "label": "CMake: Build",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "${workspaceFolder}/build",
+                "--config", "Debug"
+            ],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            },
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Build the project using CMake/Ninja",
+            "dependsOn": ["CMake: Configure (Debug)"]
+        },
+        {
+            "label": "CMake: Clean Rebuild",
+            "type": "shell",
+            "command": "cmake",
+            "args": [
+                "--build", "${workspaceFolder}/build",
+                "--config", "Debug",
+                "--clean-first"
+            ],
+            "group": "build",
+            "problemMatcher": [
+                "$gcc"
+            ],
+            "detail": "Clean and rebuild"
+        },
+        {
+            "label": "Run: CatCatCard",
+            "type": "shell",
+            "command": "${workspaceFolder}/build/bin/CatCatCard.exe",
+            "options": {
+                "cwd": "${workspaceFolder}/build/bin"
+            },
+            "group": "none",
+            "problemMatcher": [],
+            "detail": "Run the compiled game"
+        }
+    ]
+}
